@@ -8,3 +8,4 @@
 6. データを直すときは `data/*.json` を編集し、`python3 build.py` で `assets/data_bundle.js` を作り直して、両方を同じコミットに入れる（README の「ファイル構成」）。`assets/data_bundle.js` は直接編集しない。検算の手順は無い。
 7. 町のページの巡回は `tools/watch.py` と `.github/workflows/watch.yml`（README「町のページの巡回」）。巡回は見つけるだけで、データと画面は変えない。資料を足したり使う版を替えたりしたら、`data/watch.tsv` の行と status を直す。
 8. `index.html` の共通の部品（`portal-shared` で囲んだ部分）は手で変えない。変えるときは hino-portal の `shared/` の正本を先に変えてから写す（DESIGN.md ADR-1、README「共通の部品」）。
+9. 資料・データを追加・更新する PR、ページを公開する PR、題や URL を変える PR では、`updates.tsv` の先頭に1行足す（date は空、text は「〜を追加しました。」の形）。画面の変更やデータの直しだけの PR では足さない。決まりは hino-portal の DESIGN.md 2.6。

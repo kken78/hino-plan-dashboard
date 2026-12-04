@@ -43,9 +43,10 @@ data/
   plan.json       … 実施計画（分野別予算・主要事業）
   survey.json     … 住民意識調査
 build.py          … data/*.json から assets/data_bundle.js を再生成するスクリプト
+updates.tsv       … ポータルのトップの「更新情報」に出す行（hino-portal DESIGN.md 2.6）
 ```
 
-データを更新する場合は `data/*.json` を編集し、`python3 build.py` で `assets/data_bundle.js` を再生成してください。
+データを更新する場合は `data/*.json` を編集し、`python3 build.py` で `assets/data_bundle.js` を再生成してください。新しい資料や年度のデータを足す PR では、`updates.tsv` の先頭（見出し行のすぐ下）に、date を空にして「〜を追加しました。」の形の行を足します。データの直しだけのときは足しません。
 
 ## デジタル庁ガイドブックに沿った設計
 

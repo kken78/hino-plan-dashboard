@@ -1,6 +1,7 @@
 name: check-shared
 # 共通の部品（見出し・分野のナビ・ページの一覧・フッター）が hino-portal の shared/ の正本と同じかを確かめる（DESIGN.md ADR-1）。
 # あわせて、文字の大きさ（静的検査と、幅 360px と 1024px での実寸）と横のはみ出しを確かめる（DESIGN.md ADR-3）。
+# 更新情報の行（updates.tsv）の形も、hino-portal の tools/updates.py --lint で確かめる（hino-portal DESIGN.md 2.6）。
 on:
   push:
   pull_request:
@@ -16,6 +17,10 @@ jobs:
         run: |
           git clone --depth 1 https://github.com/kken78/hino-portal.git /tmp/hino-portal
           python3 /tmp/hino-portal/shared/check.py --fonts --hyoki index.html
+
+      # 更新情報の行の書き方は hino-portal DESIGN.md 2.6
+      - name: 更新情報の行（updates.tsv）の形（hino-portal の tools/updates.py --lint）
+        run: python3 /tmp/hino-portal/tools/updates.py --lint updates.tsv
 
       - uses: actions/setup-node@v7
         with:

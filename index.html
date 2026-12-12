@@ -3,143 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>第6次日野町総合計画 指標と事業費｜日野町データポータル（非公式）</title>
-<meta property="og:title" content="第6次日野町総合計画 指標と事業費">
-<meta property="og:description" content="成果指標・実施計画・住民意識調査を34分野で並べたページ">
+<title>第6次日野町総合計画 指標と事業費（公開終了）｜日野町データポータル（非公式）</title>
+<meta property="og:title" content="第6次日野町総合計画 指標と事業費（公開終了）">
+<meta property="og:description" content="このページの公開は終了しました。掲載していた内容の参照先を案内しています。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kken78.github.io/hino-plan-dashboard/">
-<meta property="og:image" content="https://kken78.github.io/hino-plan-dashboard/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="総合計画 指標と事業費。公開資料から作成した個人の試作（非公式）｜日野町データポータル">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://kken78.github.io/hino-plan-dashboard/og.png">
+<meta name="twitter:card" content="summary">
 <style>
-:root{
-  /* デジタル庁デザインシステム「Blue」パレット準拠 */
-  --ink:#1A1A1A;        /* Text(Black)寄り：本文・数値 */
-  --sub:#626264;        /* Label：補助テキスト・注釈 */
-  --link:#0017C1;       /* Link */
-  --line:#E3E3E8;       /* 罫線（SolidGray系の淡色） */
-  --bg:#F8F8FB;         /* 背景 Standard */
-  --control:#F1F1F4;    /* 背景 Control：操作UI・バー下地 */
-  --card:#FFFFFF;
-  --maxw:1180px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
-  color:var(--ink); background:var(--bg); line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-}
-.wrap{max-width:var(--maxw); margin:0 auto; padding:0 20px}
-a{color:var(--link)}
-
-
-/* tabs */
-nav.tabs{position:sticky; top:0; z-index:30; background:#fff; border-bottom:1px solid var(--line)}
-nav.tabs .wrap{display:flex; gap:2px; overflow-x:auto}
-.tab{
-  appearance:none; border:0; background:none; cursor:pointer; white-space:nowrap;
-  font-size:var(--portal-fs-sub); font-weight:700; color:var(--sub); padding:15px 18px;
-  border-bottom:3px solid transparent; font-family:inherit;
-}
-.tab[aria-selected="true"]{color:var(--portal-ai-ink); border-bottom-color:var(--portal-shu)}
-.tab:focus-visible{outline:2px solid #000; box-shadow:inset 0 0 0 4px #FFD43D; outline-offset:-2px}
-
-main{padding:26px 0 60px}
-.panel{display:none}
-.panel[data-active="true"]{display:block; animation:fade .25s ease}
-@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-
-h2.sec{font-size:var(--portal-fs-h3); font-weight:800; margin:6px 0 14px; display:flex; align-items:center; gap:9px}
-h2.sec::before{content:""; width:5px; height:20px; background:var(--portal-ai); border-radius:2px}
-.lead{color:var(--sub); font-size:var(--portal-fs-sub); margin-bottom:18px; max-width:760px}
-
-/* stat cards */
-.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:13px; margin-bottom:26px}
-.stat{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px 16px 15px}
-.stat .k{font-size:var(--portal-fs-sub); color:var(--sub); font-weight:700; letter-spacing:.02em}
-.stat .v{font-size:var(--portal-fs-h2); font-weight:800; margin-top:5px; line-height:1.1; white-space:nowrap}
-.stat .v .u{font-size:var(--portal-fs-sub); font-weight:700; color:var(--sub); margin-left:2px}
-.stat .note{font-size:var(--portal-fs-sub); color:var(--sub); margin-top:4px}
-
-/* 数字と単位を折り返さない（hino-portal DESIGN.md 6.4） */
-.num{white-space:nowrap}
-
-/* pillar legend */
-.pillars{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px}
-.pill{display:flex; align-items:center; gap:7px; font-size:var(--portal-fs-sub); font-weight:700; background:#fff; border:1px solid var(--line); padding:6px 12px 6px 10px; border-radius:4px}
-.dot{width:11px; height:11px; border-radius:2px}
-
-/* field cards grid */
-.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr)); gap:15px}
-.fcard{background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; display:flex; flex-direction:column}
-.fcard .top{padding:13px 15px 11px; border-left:5px solid var(--line)}
-.fcard .fid{font-size:var(--portal-fs-sub); font-weight:800; color:var(--sub)}
-.fcard .fname{font-size:var(--portal-fs-h1); font-weight:800; margin-top:1px}
-.fcard .fpolicy{font-size:var(--portal-fs-sub); color:var(--sub); margin-top:2px}
-.fcard .body{padding:4px 15px 14px; flex:1}
-
-/* indicator row */
-.ind{padding:11px 0; border-top:1px solid var(--line)}
-.ind:first-child{border-top:0}
-.ind .iname{font-size:var(--portal-fs-sub); font-weight:700; line-height:1.45; margin-bottom:7px}
-.bar{position:relative; height:9px; background:var(--control); border-radius:4px; overflow:hidden; margin:6px 0 4px}
-.bar > span{position:absolute; left:0; top:0; bottom:0; border-radius:4px; background:var(--portal-ai); transition:width .8s cubic-bezier(.2,.7,.2,1)}
-.barends{display:flex; justify-content:space-between; font-size:var(--portal-fs-sub); color:var(--sub); margin:-2px 0 4px}
-.barmeta{display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 12px; font-size:var(--portal-fs-sub); color:var(--sub); font-variant-numeric:tabular-nums}
-.barmeta b{color:var(--ink); white-space:nowrap}
-.idir{margin-top:4px; font-size:var(--portal-fs-sub); color:var(--ink)}
-.idir.pending{color:var(--sub)}
-.no-kpi{font-size:var(--portal-fs-sub); color:var(--sub); padding:14px 0; font-style:normal}
-.no-kpi span{display:inline-block; background:var(--control); padding:2px 9px; border-radius:4px; font-weight:700; font-size:var(--portal-fs-sub)}
-
-/* budget bars */
-.budrow{display:flex; align-items:center; gap:12px; padding:9px 0; border-top:1px solid var(--line)}
-.budrow:first-child{border-top:0}
-.budrow .bn{flex:0 0 220px; font-size:var(--portal-fs-sub); font-weight:700}
-.budrow .bn .bs{display:block; font-weight:700; color:var(--sub); font-size:var(--portal-fs-sub)}
-.budrow .bb{flex:1; height:18px; background:var(--control); border-radius:3px; overflow:hidden}
-.budrow .bb > span{display:block; height:100%; border-radius:3px; background:var(--portal-ai)}
-.budrow .bv{flex:0 0 96px; text-align:right; font-size:var(--portal-fs-sub); font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap}
-
-/* survey bars */
-.sbar{margin:9px 0}
-.sbar .sl{display:flex; justify-content:space-between; gap:12px; font-size:var(--portal-fs-sub); margin-bottom:3px}
-.sbar .sl .pct{font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap}
-.sbar .st{height:14px; background:var(--control); border-radius:3px; overflow:hidden}
-.sbar .st > span{display:block; height:100%; border-radius:3px; background:var(--portal-ai)}
-.two{display:grid; grid-template-columns:1fr 1fr; gap:24px}
-.card2{background:#fff; border:1px solid var(--line); border-radius:8px; padding:17px 18px}
-.card2 h3{font-size:var(--portal-fs-h1); font-weight:800; margin-bottom:4px}
-.card2 .csrc{font-size:var(--portal-fs-sub); color:var(--sub); margin-bottom:11px}
-.donut-wrap{display:flex; align-items:center; gap:16px; flex-wrap:wrap}
-.legend{font-size:var(--portal-fs-sub)}
-.legend div{display:flex; align-items:center; gap:7px; margin:3px 0}
-.legend .ld{width:11px;height:11px;border-radius:2px;flex:0 0 auto}
-.legend b{white-space:nowrap}
-/* データ定義・出典（メタ情報） */
-.meta-note{background:var(--control); border:1px solid var(--line); border-radius:8px; padding:12px 15px; font-size:var(--portal-fs-sub); color:var(--sub); line-height:1.7; margin-bottom:20px}
-.meta-note b{color:var(--ink)}
-.filterbar{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; align-items:center}
-.filterbar .fl{font-size:var(--portal-fs-sub); font-weight:700; color:var(--sub)}
-.chip{appearance:none; font-family:inherit; cursor:pointer; display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:#fff; border-radius:4px; padding:6px 13px; font-size:var(--portal-fs-sub); font-weight:700; color:var(--sub)}
-.chip .cdot{width:9px; height:9px; border-radius:2px; flex:0 0 auto}
-.chip[aria-pressed="true"]{color:#fff; border-color:transparent; background:var(--portal-ai)}
-.chip[aria-pressed="true"] .cdot{box-shadow:0 0 0 1.5px #fff}
-.chip:focus-visible{outline:2px solid #000; box-shadow:0 0 0 4px #FFD43D; outline-offset:1px}
-@media(max-width:720px){
-  .two{grid-template-columns:1fr}
-  /* 幅が足りないので、名前を棒の上の行へ置く（文字は小さくしない。shiga-hino-plans DESIGN.md ADR-8 の表） */
-  .budrow{flex-wrap:wrap; gap:4px 12px}
-  .budrow .bn{flex:0 0 100%}
-  .budrow .bv{flex-basis:auto}
-}
-@media(prefers-reduced-motion:reduce){
-  .bar>span,.panel{transition:none;animation:none}
-}
+body{margin:0;background:var(--portal-bg);color:var(--portal-ink)}
+.annai{font-family:var(--portal-font);font-size:var(--portal-fs);line-height:1.8;letter-spacing:.02em;padding-bottom:var(--portal-sp3)}
+.annai section{background:var(--portal-card);border:1px solid var(--portal-line);border-radius:6px;padding:var(--portal-sp2) var(--portal-sp3);margin:0 0 var(--portal-sp2)}
+.annai h2{font-size:var(--portal-fs-h1);font-weight:700;margin:0 0 var(--portal-sp1);line-height:1.4}
+.annai p{margin:0 0 var(--portal-sp1)}
+.annai ul{margin:0;padding-left:1.3em}
+.annai li{margin:0 0 var(--portal-sp1)}
+.annai li:last-child,.annai p:last-child{margin-bottom:0}
+.annai a{color:var(--portal-ai);overflow-wrap:anywhere}
+@media (max-width:599px){.annai section{padding:var(--portal-sp2)}}
 </style>
 <!-- portal-shared:css start --><style>
 /* 日野町データポータル 共通の部品（見出し・ナビ・ページの見出し・フッター）。
@@ -195,46 +75,46 @@ h2.sec::before{content:""; width:5px; height:20px; background:var(--portal-ai); 
 <div class="portal-page"><div class="portal-wrap">
 <p class="portal-area">計画と予算</p>
 <h1 class="portal-title">第6次日野町総合計画 指標と事業費</h1>
-<p class="portal-lead">将来像「時代の変化に対応し だれもが輝き ともに創るまち“日野”」を掲げる第6次日野町総合計画（令和3〜12年度）の成果指標・実施計画の事業費・住民意識調査を、34分野で並べたページです。</p>
-<p class="portal-asof">資料の時点：基本計画（令和3〜12年度）、実施計画（令和7〜9年度）、住民意識調査（令和6年8〜9月実施）</p>
-<!-- portal-shared:siblings start -->
-<nav class="portal-siblings" aria-label="計画と予算のページ"><span class="portal-lbl">このほかのページ</span><a href="https://kken78.github.io/shiga-hino-plans/">計画ライブラリ</a><span aria-current="page">総合計画 指標と事業費</span><a href="https://kken78.github.io/hino-senryaku-kensho/">総合戦略の検証</a><a href="https://kken78.github.io/hino-zaisei/">予算と決算 町の財政</a><a href="https://kken78.github.io/hino-shisan/">固定資産台帳 町の資産</a></nav>
-<!-- portal-shared:siblings end -->
+<p class="portal-lead">このページの公開は、2026年12月に終了しました。このページに掲載していた内容は、次のページでご覧ください。</p>
 </div></div>
 
-<nav class="tabs"><div class="wrap" role="tablist">
-  <button class="tab" role="tab" aria-selected="true" data-tab="overview">概要</button>
-  <button class="tab" role="tab" aria-selected="false" data-tab="kpi">成果指標</button>
-  <button class="tab" role="tab" aria-selected="false" data-tab="plan">実施計画</button>
-  <button class="tab" role="tab" aria-selected="false" data-tab="survey">住民の声</button>
-</div></nav>
+<main class="annai"><div class="portal-wrap">
+<section>
+<h2>計画ライブラリで見られるもの</h2>
+<ul>
+<li>第6次日野町総合計画の分野ごとの指標と目標値（成果指標）：計画ライブラリの<a href="https://kken78.github.io/shiga-hino-plans/plans/sogo6.html">第6次日野町総合計画</a>のページの「施策と目標」のタブ</li>
+<li>第6次日野町総合計画 実施計画の主要事業と概算事業費：計画ライブラリの<a href="https://kken78.github.io/shiga-hino-plans/plans/jisshi.html">第6次日野町総合計画 実施計画</a>のページ。計画ライブラリに掲載しているのは、令和8年度から令和10年度の版です。</li>
+</ul>
+</section>
 
-<main><div class="wrap">
-  <section class="panel" data-tab="overview" data-active="true" id="p-overview"></section>
-  <section class="panel" data-tab="kpi" id="p-kpi"></section>
-  <section class="panel" data-tab="plan" id="p-plan"></section>
-  <section class="panel" data-tab="survey" id="p-survey"></section>
+<section>
+<h2>計画ライブラリにまだ無いもの</h2>
+<p>次の2つは、計画ライブラリに追加する予定です。それまでは、日野町のホームページでご覧ください。</p>
+<ul>
+<li>実施計画の令和7年度から令和9年度の版：<a href="https://www.town.shiga-hino.lg.jp/cmsfiles/contents/0000005/5740/R7-R9jissikeikaku.pdf">第6次日野町総合計画実施計画（令和7年度から令和9年度）</a>（PDF 603.67KB）。掲載ページは<a href="https://www.town.shiga-hino.lg.jp/0000005740.html">第6次日野町総合計画実施計画（令和8年度から令和10年度）</a></li>
+<li>住民意識調査（令和6年実施）の結果：<a href="https://www.town.shiga-hino.lg.jp/0000008274.html">第6次日野町総合計画にかかる住民意識調査結果を報告します</a></li>
+</ul>
+</section>
 
+<section>
+<h2>公開を終了した理由</h2>
+<ul>
+<li>計画ライブラリに一本化するためです。</li>
+<li>このページに掲載していた数の一部が、元の資料と合っていなかったためです。合っていなかった数は、<a href="https://github.com/kken78/hino-plan-dashboard/blob/main/README.md">リポジトリの説明（README）</a>に記載しています。</li>
+</ul>
+</section>
+
+<p><a href="https://kken78.github.io/hino-portal/">日野町データポータルのトップページ</a></p>
 </div></main>
 <!-- portal-shared:footer start -->
 <footer class="portal-foot"><div class="portal-wrap">
 <dl>
-<dt>このページについて</dt><dd><p>このページは、滋賀県日野町 政策参与の東健二郎が、個人として作成した試作です。日野町の公式のサイトではなく、町の見解を示すものでもありません。</p><p>第6次日野町総合計画の基本計画（成果指標）・実施計画（令和7〜9年度）・住民意識調査（令和6年実施）の公開 PDF から数値を転記し、34分野で横断して見られるようにしました。表現は、デジタル庁「ダッシュボードデザインの実践ガイドブック」によります。政策の柱の色とグラフの区別の色は、日野町データポータルの共通の決まりによります。</p></dd>
-<dt>出典</dt><dd><ul>
-<li>第6次日野町総合計画 第3部 基本計画（<a href="https://www.town.shiga-hino.lg.jp/cmsfiles/contents/0000001/1791/03.pdf">分野①～⑧</a> PDF 9.57MB、<a href="https://www.town.shiga-hino.lg.jp/cmsfiles/contents/0000001/1791/04.pdf">分野⑨～㉑</a> PDF 10.41MB、<a href="https://www.town.shiga-hino.lg.jp/cmsfiles/contents/0000001/1791/05.pdf">分野㉒～㉞</a> PDF 10.29MB）。掲載ページは<a href="https://www.town.shiga-hino.lg.jp/0000001791.html">第6次日野町総合計画</a></li>
-<li><a href="https://www.town.shiga-hino.lg.jp/cmsfiles/contents/0000005/5740/R7-R9jissikeikaku.pdf">第6次日野町総合計画実施計画（令和7年度から令和9年度）</a>（PDF 603.67KB）。掲載ページは<a href="https://www.town.shiga-hino.lg.jp/0000005740.html">第6次日野町総合計画実施計画</a></li>
-<li><a href="https://www.town.shiga-hino.lg.jp/cmsfiles/contents/0000008/8274/juuminnisikityousa_gaiyou.pdf">第6次日野町総合計画にかかる住民意識調査結果（概要）</a>（PDF 810.89KB）。掲載ページは<a href="https://www.town.shiga-hino.lg.jp/0000008274.html">第6次日野町総合計画にかかる住民意識調査結果を報告します</a></li>
-</ul></dd>
-<dt>資料の時点</dt><dd><p>成果指標は、基準値・中間目標（令和7年度）・最終目標（令和12年度）の3点です。基準値の年次は分野により令和元年・令和2年見込み・平成27年などと異なります（各指標に併記）。実施計画は、概算事業費の3年計（令和7〜9年度）です。住民意識調査は令和6年実施で、有効回答は1,206件です。</p><p>ページの更新：2026年11月</p></dd>
-<dt>注意</dt><dd><p>内容の正確性を保証するものではありません。最新・正確な情報は日野町の公式ページでご確認ください。</p><p>数値は PDF から読み取ったもので、誤差を含むことがあります。正確な値は日野町の元の資料でご確認ください。このページは予告なく変更することがあります。</p><p><a href="https://www.town.shiga-hino.lg.jp/0000001791.html">日野町ホームページ 第6次日野町総合計画</a></p></dd>
-<dt>データ</dt><dd>元のデータ（JSON）：<a href="data/kpi.json">kpi.json</a>（成果指標）、<a href="data/plan.json">plan.json</a>（実施計画）、<a href="data/survey.json">survey.json</a>（住民意識調査）</dd>
+<dt>このページについて</dt><dd><p>このページは、滋賀県日野町 政策参与の東健二郎が、個人として作成した試作です。日野町の公式のサイトではなく、町の見解を示すものでもありません。</p><p>第6次日野町総合計画の成果指標・実施計画の事業費・住民意識調査を34分野で並べたページとして公開していました。いまは、公開を終了したことと、掲載していた内容の参照先を案内しています。</p></dd>
+<dt>注意</dt><dd><p>内容の正確性を保証するものではありません。最新・正確な情報は日野町の公式ページでご確認ください。</p></dd>
 <dt>ソースコード</dt><dd><a href="https://github.com/kken78/hino-plan-dashboard">kken78/hino-plan-dashboard</a>（GitHub）</dd>
 <dt>ライセンス</dt><dd>CC0 1.0 Universal（リポジトリの LICENSE）</dd>
 </dl>
 </div></footer>
 <!-- portal-shared:footer end -->
-
-<script src="assets/data_bundle.js"></script>
-<script src="assets/app.js"></script>
 </body>
 </html>
